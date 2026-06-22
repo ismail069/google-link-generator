@@ -1,0 +1,17 @@
+{
+  "name": "Google Maps Link Generator",
+  "short_name": "Maps Link",
+  "description": "Generate Google Maps Search, Directions, Map View, and Street View URLs.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#1769e0",
+  "icons": [
+    {
+      "src": "./assets/logo-ia.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

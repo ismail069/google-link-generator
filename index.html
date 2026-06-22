@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Free Google Maps Link Generator to create share-ready Search, Directions, Map View, and Street View URLs with QR codes."
+    />
+    <meta
+      name="keywords"
+      content="google maps link generator, google map url generator, directions link generator, street view link generator, google maps search url"
+    />
+    <meta name="author" content="iA" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#1769e0" />
+    <meta name="application-name" content="Google Maps Link Generator" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Google Maps Link Generator" />
+    <meta
+      property="og:description"
+      content="Generate Google Maps links for search, directions, map view, and Street View quickly from your browser."
+    />
+    <meta property="og:image" content="./assets/logo-ia.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Google Maps Link Generator" />
+    <meta
+      name="twitter:description"
+      content="Create clean, encoded, and share-ready Google Maps URLs."
+    />
+    <meta name="twitter:image" content="./assets/logo-ia.png" />
+    <title>Google Maps Link Generator | Search, Directions, Map & Street View URL</title>
+    <link rel="icon" type="image/png" href="./assets/logo-ia.png" />
+    <link rel="apple-touch-icon" href="./assets/logo-ia.png" />
+    <link rel="manifest" href="./site.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Google Maps Link Generator",
+        "applicationCategory": "UtilityApplication",
+        "operatingSystem": "Any",
+        "description": "Free tool to create Google Maps URLs for search, directions, map view, Street View, and QR codes.",
+        "image": "./assets/logo-ia.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "Google Maps Search URL generator",
+          "Google Maps Directions URL generator",
+          "Google Maps Map View URL generator",
+          "Google Street View URL generator"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-content">
+          <div class="topbar">
+            <img class="brand-logo" src="./assets/logo-ia.png" alt="iA logo" width="64" height="64" />
+            <label class="language-toggle" aria-label="Switch language">
+              <span>EN</span>
+              <input id="languageToggle" type="checkbox" />
+              <span class="toggle-track" aria-hidden="true"></span>
+              <span>ID</span>
+            </label>
+          </div>
+          <h1 id="page-title">Google Maps Link Generator</h1>
+          <p class="hero-copy" data-i18n="heroCopy">
+            Create Google Maps links for Search, Directions, Map View, and Street View
+            with automatic encoding and a ready-to-share QR code.
+          </p>
+        </div>
+      </section>
+
+      <section class="seo-content" aria-labelledby="about-title">
+        <h2 id="about-title" data-i18n="aboutTitle">Create Google Maps URLs Faster</h2>
+        <p data-i18n="aboutCopy">
+          This tool helps you create clean Google Maps links for websites, business
+          catalogs, digital invitations, landing pages, and WhatsApp messages. Choose a
+          link type, enter a place or coordinates, then copy the generated URL.
+        </p>
+        <div class="seo-grid">
+          <article>
+            <h3>Search Link</h3>
+            <p data-i18n="searchSeo">Create a search link for a place, address, business keyword, or coordinates.</p>
+          </article>
+          <article>
+            <h3>Directions Link</h3>
+            <p data-i18n="directionsSeo">Create a route from origin to destination with driving, walking, transit, and more.</p>
+          </article>
+          <article>
+            <h3>Map & Street View</h3>
+            <p data-i18n="mapSeo">Create map views or Street View panoramas with coordinates, zoom, heading, pitch, and FOV.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="generator" aria-label="Map link generator" data-i18n-aria="generatorAria">
+        <div class="mode-tabs" role="tablist" aria-label="Choose link type" data-i18n-aria="modeTabsAria">
+          <button class="mode-tab active" type="button" data-mode="search">Search</button>
+          <button class="mode-tab" type="button" data-mode="directions">Directions</button>
+          <button class="mode-tab" type="button" data-mode="map">Map</button>
+          <button class="mode-tab" type="button" data-mode="pano">Street View</button>
+        </div>
+
+        <form id="linkForm" class="form-stack" novalidate>
+          <div class="form-panel active" data-panel="search">
+            <label class="field">
+              <span data-i18n="searchQueryLabel">Place, address, or coordinates</span>
+              <input
+                id="searchQuery"
+                name="searchQuery"
+                type="text"
+                autocomplete="street-address"
+                placeholder="Example: Monas Jakarta"
+                data-i18n-placeholder="searchQueryPlaceholder"
+              />
+            </label>
+            <label class="field">
+              <span><span data-i18n="placeIdLabel">Place ID</span> <em data-i18n="optional">optional</em></span>
+              <input id="queryPlaceId" name="queryPlaceId" type="text" placeholder="ChIJ..." />
+            </label>
+          </div>
+
+          <div class="form-panel" data-panel="directions">
+            <label class="field">
+              <span><span data-i18n="originLabel">Origin</span> <em data-i18n="optional">optional</em></span>
+              <input id="origin" name="origin" type="text" placeholder="Starting point" data-i18n-placeholder="originPlaceholder" />
+            </label>
+            <label class="field">
+              <span data-i18n="destinationLabel">Destination</span>
+              <input id="destination" name="destination" type="text" placeholder="Destination place" data-i18n-placeholder="destinationPlaceholder" />
+            </label>
+            <label class="field">
+              <span data-i18n="travelModeLabel">Travel mode</span>
+              <select id="travelmode" name="travelmode">
+                <option value="">Auto</option>
+                <option value="driving">Driving</option>
+                <option value="walking">Walking</option>
+                <option value="bicycling">Bicycling</option>
+                <option value="two-wheeler">Two-wheeler</option>
+                <option value="transit">Transit</option>
+              </select>
+            </label>
+            <label class="field">
+              <span><span data-i18n="waypointsLabel">Waypoints</span> <em data-i18n="waypointsHint">optional, one per line</em></span>
+              <textarea
+                id="waypoints"
+                name="waypoints"
+                rows="3"
+                placeholder="Semarang&#10;Yogyakarta"
+              ></textarea>
+            </label>
+            <label class="check-field">
+              <input id="navigate" name="navigate" type="checkbox" />
+              <span data-i18n="navigateLabel">Open navigation mode when available</span>
+            </label>
+          </div>
+
+          <div class="form-panel" data-panel="map">
+            <label class="field">
+              <span><span data-i18n="centerLabel">Center coordinates</span> <em data-i18n="optional">optional</em></span>
+              <input id="center" name="center" type="text" placeholder="-6.175392, 106.827153" />
+            </label>
+            <div class="field-grid">
+              <label class="field">
+                <span data-i18n="zoomLabel">Zoom</span>
+                <input id="zoom" name="zoom" type="number" min="0" max="21" value="15" />
+              </label>
+              <label class="field">
+                <span data-i18n="basemapLabel">Basemap</span>
+                <select id="basemap" name="basemap">
+                  <option value="">Default</option>
+                  <option value="roadmap">Roadmap</option>
+                  <option value="satellite">Satellite</option>
+                  <option value="terrain">Terrain</option>
+                </select>
+              </label>
+            </div>
+            <label class="field">
+              <span data-i18n="layerLabel">Layer</span>
+              <select id="layer" name="layer">
+                <option value="">None</option>
+                <option value="traffic">Traffic</option>
+                <option value="transit">Transit</option>
+                <option value="bicycling">Bicycling</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="form-panel" data-panel="pano">
+            <label class="field">
+              <span data-i18n="viewpointLabel">Viewpoint coordinates or Pano ID</span>
+              <input id="viewpoint" name="viewpoint" type="text" placeholder="48.857832, 2.295226" />
+            </label>
+            <label class="field">
+              <span><span data-i18n="panoIdLabel">Pano ID</span> <em data-i18n="optional">optional</em></span>
+              <input id="panoId" name="panoId" type="text" placeholder="F:..." />
+            </label>
+            <div class="field-grid three">
+              <label class="field">
+                <span data-i18n="headingLabel">Heading</span>
+                <input id="heading" name="heading" type="number" min="-180" max="360" placeholder="0" />
+              </label>
+              <label class="field">
+                <span data-i18n="pitchLabel">Pitch</span>
+                <input id="pitch" name="pitch" type="number" min="-90" max="90" placeholder="0" />
+              </label>
+              <label class="field">
+                <span data-i18n="fovLabel">FOV</span>
+                <input id="fov" name="fov" type="number" min="10" max="100" placeholder="90" />
+              </label>
+            </div>
+          </div>
+
+          <details class="advanced">
+            <summary data-i18n="utmSummary">Optional UTM tracking</summary>
+            <div class="field-grid">
+              <label class="field">
+                <span>utm_source</span>
+                <input id="utmSource" name="utmSource" type="text" placeholder="nama_app" />
+              </label>
+              <label class="field">
+                <span>utm_campaign</span>
+                <input id="utmCampaign" name="utmCampaign" type="text" placeholder="directions_request" />
+              </label>
+            </div>
+          </details>
+
+          <p id="formMessage" class="form-message" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="result-panel" aria-labelledby="result-title">
+        <div class="result-heading">
+          <div>
+            <p class="eyebrow">Generated URL</p>
+            <h2 id="result-title" data-i18n="resultTitle">Your link is ready</h2>
+          </div>
+          <span id="urlLength" class="url-length">0 / 2048</span>
+        </div>
+        <textarea id="resultUrl" class="result-url" readonly spellcheck="false"></textarea>
+        <div class="actions">
+          <button id="copyBtn" class="button primary" type="button" data-i18n="copyBtn">Copy Link</button>
+          <a id="openLink" class="button ghost" href="#" target="_blank" rel="noreferrer" data-i18n="openMaps">Open Maps</a>
+        </div>
+      </section>
+
+      <section class="qr-panel" aria-labelledby="qr-title">
+        <div class="result-heading">
+          <div>
+            <p class="eyebrow" data-i18n="qrEyebrow">QR Code</p>
+            <h2 id="qr-title" data-i18n="qrTitle">Scan-ready Google Maps QR</h2>
+          </div>
+        </div>
+        <div class="qr-box">
+          <div id="qrCode" class="qr-code" aria-label="Generated QR Code" data-i18n-aria="qrAria"></div>
+          <p id="qrMessage" class="qr-message" data-i18n="qrMessage">QR code updates automatically from the generated link.</p>
+        </div>
+        <div class="actions">
+          <button id="downloadQrBtn" class="button primary" type="button" data-i18n="downloadQr">Download QR</button>
+        </div>
+      </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
